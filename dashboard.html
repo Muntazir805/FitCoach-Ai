@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="FitAI Coach dashboard for workouts, nutrition, hydration, daily habits and fitness progress.">
+
+    <meta name="theme-color" content="#08110d">
+
+    <title>Dashboard | FitAI Coach</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Prevent theme flash: dark is the default -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("fitai-theme");
+            document.documentElement.dataset.theme =
+                savedTheme === "light" ? "light" : "dark";
+        })();
+    </script>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+
+            <a href="index.html" class="brand" aria-label="FitAI home">
+                <span class="brand-mark">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </span>
+                <span class="brand-name">Fit<span>AI</span></span>
+            </a>
+
+            <button
+                class="icon-button sidebar-close d-lg-none"
+                id="sidebarClose"
+                type="button"
+                aria-label="Close navigation"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="profile-card">
+                <div class="avatar" id="sidebarUserInitial">F</div>
+
+                <div class="profile-copy">
+                    <strong id="sidebarUserName">Fitness Explorer</strong>
+                    <span id="sidebarUserGoal">Your fitness journey</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+                <span class="nav-title">Overview</span>
+
+                <a href="#overview" class="sidebar-link active" data-section="overview">
+                    <span class="nav-icon"><i class="bi bi-grid-1x2-fill"></i></span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#workouts" class="sidebar-link" data-section="workouts">
+                    <span class="nav-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                    <span>Workouts</span>
+                </a>
+
+                <a href="#nutrition" class="sidebar-link" data-section="nutrition">
+                    <span class="nav-icon"><i class="bi bi-egg-fried"></i></span>
+                    <span>Nutrition</span>
+                </a>
+
+                <a href="#habits" class="sidebar-link" data-section="habits">
+                    <span class="nav-icon"><i class="bi bi-check2-circle"></i></span>
+                    <span>Daily Habits</span>
+                </a>
+
+                <a href="#progress" class="sidebar-link" data-section="progress">
+                    <span class="nav-icon"><i class="bi bi-bar-chart-fill"></i></span>
+                    <span>Progress</span>
+                </a>
+
+                <span class="nav-title coach-title">Coach</span>
+
+                <a href="#ai-coach" class="sidebar-link" data-section="ai-coach">
+                    <span class="nav-icon ai-icon"><i class="bi bi-stars"></i></span>
+                    <span>AI Coach</span>
+                    <span class="new-badge">AI</span>
+                </a>
+
+                <a href="onboarding.html" class="sidebar-link">
+                    <span class="nav-icon"><i class="bi bi-person-gear"></i></span>
+                    <span>My Profile</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <button class="sidebar-link" id="sidebarThemeToggle" type="button">
+                <span class="nav-icon" id="sidebarThemeIcon">
+                    <i class="bi bi-sun-fill"></i>
+                </span>
+                <span id="sidebarThemeText">Light Mode</span>
+            </button>
+
+            <button class="sidebar-link logout-link" id="logoutBtn" type="button">
+                <span class="nav-icon"><i class="bi bi-box-arrow-left"></i></span>
+                <span>Log Out</span>
+            </button>
+
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button
+                    class="icon-button mobile-menu d-lg-none"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <span class="eyebrow">YOUR FITNESS COMMAND CENTER</span>
+                    <h1 class="topbar-title">Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch to light mode"
+                    title="Switch theme"
+                >
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+
+                <button
+                    class="user-chip"
+                    id="userMenuButton"
+                    type="button"
+                    aria-label="Open profile"
+                >
+                    <span class="user-avatar" id="topbarUserInitial">F</span>
+                    <span class="user-chip-copy d-none d-sm-flex">
+                        <strong id="topbarUserName">Fitness</strong>
+                        <small>My account</small>
+                    </span>
+                    <i class="bi bi-chevron-down d-none d-sm-inline"></i>
+                </button>
+
+            </div>
+        </header>
+
+        <div class="content-wrap">
+
+            <!-- =================================================
+                 OVERVIEW
+            ================================================== -->
+            <section id="overview" class="dashboard-section">
+
+                <div class="welcome-row">
+
+                    <div class="welcome-copy">
+                        <span class="section-kicker">GOOD TO SEE YOU</span>
+                        <h2>Good morning, <span id="welcomeName">Fitness</span>.</h2>
+                        <p>
+                            Stay consistent, track your habits, and keep moving
+                            toward your goals.
+                        </p>
+                    </div>
+
+                    <div class="date-pill">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Today</span>
+                    </div>
+
+                </div>
+
+                <!-- Metric cards -->
+                <div class="metric-grid">
+
+                    <article class="metric-card">
+                        <div class="metric-card-head">
+                            <div class="metric-icon calories">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                            <span>CALORIES</span>
+                        </div>
+
+                        <div class="metric-value-row">
+                            <strong id="caloriesValue">0</strong>
+                            <span>kcal</span>
+                        </div>
+
+                        <div class="metric-meta">
+                            <span>Daily goal</span>
+                            <strong id="calorieGoal">2,200 kcal</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill calories-fill" id="calorieProgress"></div>
+                        </div>
+
+                        <p class="metric-note" id="calorieNote">2,200 kcal remaining</p>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-card-head">
+                            <div class="metric-icon hydration">
+                                <i class="bi bi-droplet-fill"></i>
+                            </div>
+                            <span>HYDRATION</span>
+                        </div>
+
+                        <div class="metric-value-row">
+                            <strong id="waterValue">0</strong>
+                            <span>glasses</span>
+                        </div>
+
+                        <div class="metric-meta">
+                            <span>Daily goal</span>
+                            <strong id="waterGoal">8 glasses</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill water-fill" id="waterProgress"></div>
+                        </div>
+
+                        <button class="inline-action" id="addWaterBtn" type="button">
+                            <i class="bi bi-plus-circle"></i>
+                            Add glass
+                        </button>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-card-head">
+                            <div class="metric-icon workouts">
+                                <i class="bi bi-lightning-fill"></i>
+                            </div>
+                            <span>WORKOUTS</span>
+                        </div>
+
+                        <div class="metric-value-row">
+                            <strong id="workoutValue">0</strong>
+                            <span>completed</span>
+                        </div>
+
+                        <div class="metric-meta">
+                            <span>Weekly goal</span>
+                            <strong id="workoutGoal">5 workouts</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill workout-fill" id="workoutProgress"></div>
+                        </div>
+
+                        <p class="metric-note" id="workoutNote">5 workouts remaining</p>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-card-head">
+                            <div class="metric-icon streak">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <span>CURRENT STREAK</span>
+                        </div>
+
+                        <div class="metric-value-row">
+                            <strong id="streakValue">0</strong>
+                            <span>days</span>
+                        </div>
+
+                        <p class="streak-copy" id="streakCopy">
+                            Complete today's habits to start your streak.
+                        </p>
+
+                        <div class="streak-dots" id="streakDots" aria-label="Seven day streak"></div>
+                    </article>
+
+                </div>
+
+                <!-- Body snapshot + weekly activity -->
+                <div class="dashboard-grid two-column">
+
+                    <article class="dashboard-card body-card">
+                        <div class="card-heading">
+                            <div>
+                                <span class="card-label">BODY METRICS</span>
+                                <h3>Your body snapshot</h3>
+                            </div>
+
+                            <div class="card-icon">
+                                <i class="bi bi-person-bounding-box"></i>
+                            </div>
+                        </div>
+
+                        <div class="body-metrics">
+
+                            <div class="body-metric">
+                                <span>Height</span>
+                                <strong id="userHeight">--</strong>
+                            </div>
+
+                            <div class="body-metric">
+                                <span>Weight</span>
+                                <strong id="userWeight">--</strong>
+                            </div>
+
+                            <div class="body-metric">
+                                <span>BMI</span>
+                                <strong id="userBmi">--</strong>
+                            </div>
+
+                            <div class="body-metric">
+                                <span>Goal</span>
+                                <strong id="userGoal">Stay Fit</strong>
+                            </div>
+
+                        </div>
+
+                        <a href="onboarding.html" class="card-link">
+                            Update body metrics
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <article class="dashboard-card activity-card">
+                        <div class="card-heading">
+                            <div>
+                                <span class="card-label">ACTIVITY</span>
+                                <h3>Weekly progress</h3>
+                            </div>
+
+                            <span class="status-badge">This week</span>
+                        </div>
+
+                        <div class="weekly-chart" id="weeklyChart" aria-label="Weekly activity chart"></div>
+
+                        <div class="chart-footer">
+                            <div>
+                                <strong id="weeklyCompleted">0</strong>
+                                <span>workouts completed</span>
+                            </div>
+
+                            <div class="chart-trend">
+                                <i class="bi bi-arrow-up"></i>
+                                <span id="weeklyTrend">Keep building</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 WORKOUTS
+            ================================================== -->
+            <section id="workouts" class="dashboard-section">
+
+                <div class="section-heading-row">
+                    <div>
+                        <span class="section-kicker">TRAIN SMART</span>
+                        <h2>Your workout plan</h2>
+                        <p>Choose a session and keep your weekly momentum moving.</p>
+                    </div>
+
+                    <button class="primary-button" id="completeWorkoutBtn" type="button">
+                        <i class="bi bi-check2-circle"></i>
+                        Complete workout
+                    </button>
+                </div>
+
+                <div class="workout-grid">
+
+                    <article class="workout-card featured">
+                        <div class="workout-card-top">
+                            <span class="workout-tag">RECOMMENDED</span>
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+
+                        <h3>Full Body Strength</h3>
+                        <p>
+                            A balanced session focused on major muscle groups
+                            and steady strength progression.
+                        </p>
+
+                        <div class="workout-meta">
+                            <span><i class="bi bi-clock"></i> 35 min</span>
+                            <span><i class="bi bi-bar-chart"></i> Moderate</span>
+                            <span><i class="bi bi-person-walking"></i> Full body</span>
+                        </div>
+
+                        <button class="secondary-button workout-action" type="button"
+                                data-workout="Full Body Strength">
+                            Start workout
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </article>
+
+                    <article class="workout-card">
+                        <div class="workout-card-top">
+                            <span class="workout-tag neutral">QUICK</span>
+                            <i class="bi bi-stopwatch"></i>
+                        </div>
+
+                        <h3>20-Min Cardio</h3>
+                        <p>
+                            A quick cardio session for days when you want
+                            movement without a long workout.
+                        </p>
+
+                        <div class="workout-meta">
+                            <span><i class="bi bi-clock"></i> 20 min</span>
+                            <span><i class="bi bi-bar-chart"></i> Medium</span>
+                            <span><i class="bi bi-heart-pulse"></i> Cardio</span>
+                        </div>
+
+                        <button class="secondary-button workout-action" type="button"
+                                data-workout="20-Min Cardio">
+                            Start workout
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </article>
+
+                    <article class="workout-card">
+                        <div class="workout-card-top">
+                            <span class="workout-tag neutral">RECOVERY</span>
+                            <i class="bi bi-universal-access"></i>
+                        </div>
+
+                        <h3>Mobility & Stretch</h3>
+                        <p>
+                            Improve movement quality with a gentle recovery
+                            session for the whole body.
+                        </p>
+
+                        <div class="workout-meta">
+                            <span><i class="bi bi-clock"></i> 15 min</span>
+                            <span><i class="bi bi-bar-chart"></i> Easy</span>
+                            <span><i class="bi bi-person-arms-up"></i> Mobility</span>
+                        </div>
+
+                        <button class="secondary-button workout-action" type="button"
+                                data-workout="Mobility & Stretch">
+                            Start workout
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- =================================================
+                 NUTRITION
+            ================================================== -->
+            <section id="nutrition" class="dashboard-section">
+
+                <div class="section-heading-row">
+                    <div>
+                        <span class="section-kicker">FUEL YOUR BODY</span>
+                        <h2>Nutrition snapshot</h2>
+                        <p>Simple targets to keep your meals aligned with your goal.</p>
+                    </div>
+                </div>
+
+                <div class="nutrition-grid">
+
+                    <article class="dashboard-card nutrition-main">
+                        <div class="card-heading">
+                            <div>
+                                <span class="card-label">DAILY INTAKE</span>
+                                <h3>Calorie target</h3>
+                            </div>
+                            <div class="card-icon orange">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                        </div>
+
+                        <div class="nutrition-number">
+                            <strong id="nutritionCalories">0</strong>
+                            <span>/ <span id="nutritionGoal">2,200</span> kcal</span>
+                        </div>
+
+                        <div class="progress-track large">
+                            <div class="progress-fill calories-fill" id="nutritionProgress"></div>
+                        </div>
+
+                        <div class="nutrition-summary">
+                            <span>Remaining</span>
+                            <strong id="nutritionRemaining">2,200 kcal</strong>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card meal-card">
+                        <div class="meal-icon breakfast">
+                            <i class="bi bi-brightness-high-fill"></i>
+                        </div>
+                        <div>
+                            <span>BREAKFAST</span>
+                            <h3>Protein + whole grains</h3>
+                            <p>Eggs, oats, yogurt or another balanced option.</p>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card meal-card">
+                        <div class="meal-icon lunch">
+                            <i class="bi bi-sun-fill"></i>
+                        </div>
+                        <div>
+                            <span>LUNCH</span>
+                            <h3>Protein + vegetables</h3>
+                            <p>Build your plate around a quality protein source.</p>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card meal-card">
+                        <div class="meal-icon dinner">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </div>
+                        <div>
+                            <span>DINNER</span>
+                            <h3>Balanced & satisfying</h3>
+                            <p>Keep portions sensible and include vegetables.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- =================================================
+                 HABITS
+            ================================================== -->
+            <section id="habits" class="dashboard-section">
+
+                <div class="section-heading-row">
+                    <div>
+                        <span class="section-kicker">SMALL ACTIONS</span>
+                        <h2>Today's habits</h2>
+                        <p>Consistency beats intensity. Complete the basics every day.</p>
+                    </div>
+
+                    <div class="habit-score">
+                        <strong id="habitScore">0%</strong>
+                        <span>complete</span>
+                    </div>
+                </div>
+
+                <article class="dashboard-card habits-card">
+
+                    <div class="habit-list">
+
+                        <label class="habit-item">
+                            <input type="checkbox" class="habit-check" data-habit="water">
+                            <span class="custom-check"><i class="bi bi-check"></i></span>
+                            <span class="habit-content">
+                                <strong>Drink enough water</strong>
+                                <small>Reach your daily hydration target.</small>
+                            </span>
+                            <span class="habit-value">8 glasses</span>
+                        </label>
+
+                        <label class="habit-item">
+                            <input type="checkbox" class="habit-check" data-habit="workout">
+                            <span class="custom-check"><i class="bi bi-check"></i></span>
+                            <span class="habit-content">
+                                <strong>Move your body</strong>
+                                <small>Complete today's planned activity.</small>
+                            </span>
+                            <span class="habit-value">Workout</span>
+                        </label>
+
+                        <label class="habit-item">
+                            <input type="checkbox" class="habit-check" data-habit="meal">
+                            <span class="custom-check"><i class="bi bi-check"></i></span>
+                            <span class="habit-content">
+                                <strong>Eat a balanced meal</strong>
+                                <small>Include protein, vegetables and quality carbs.</small>
+                            </span>
+                            <span class="habit-value">Nutrition</span>
+                        </label>
+
+                        <label class="habit-item">
+                            <input type="checkbox" class="habit-check" data-habit="sleep">
+                            <span class="custom-check"><i class="bi bi-check"></i></span>
+                            <span class="habit-content">
+                                <strong>Protect your sleep</strong>
+                                <small>Give your body enough time to recover.</small>
+                            </span>
+                            <span class="habit-value">7–9 hrs</span>
+                        </label>
+
+                    </div>
+
+                </article>
+            </section>
+
+            <!-- =================================================
+                 PROGRESS
+            ================================================== -->
+            <section id="progress" class="dashboard-section">
+
+                <div class="section-heading-row">
+                    <div>
+                        <span class="section-kicker">SEE THE CHANGE</span>
+                        <h2>Your progress</h2>
+                        <p>Track the habits that create long-term results.</p>
+                    </div>
+                </div>
+
+                <div class="progress-stats-grid">
+
+                    <article class="progress-stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-check2-all"></i>
+                        </div>
+                        <span>Habit completion</span>
+                        <strong id="progressHabit">0%</strong>
+                        <small id="progressHabitNote">Complete today's habits.</small>
+                    </article>
+
+                    <article class="progress-stat-card">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-droplet-fill"></i>
+                        </div>
+                        <span>Hydration</span>
+                        <strong id="progressWater">0%</strong>
+                        <small id="progressWaterNote">0 of 8 glasses.</small>
+                    </article>
+
+                    <article class="progress-stat-card">
+                        <div class="stat-icon yellow">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                        <span>Weekly workouts</span>
+                        <strong id="progressWorkout">0%</strong>
+                        <small id="progressWorkoutNote">0 of 5 completed.</small>
+                    </article>
+
+                    <article class="progress-stat-card">
+                        <div class="stat-icon purple">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <span>Current streak</span>
+                        <strong id="progressStreak">0 days</strong>
+                        <small id="progressStreakNote">Start your streak today.</small>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- =================================================
+                 AI COACH
+            ================================================== -->
+            <section id="ai-coach" class="dashboard-section">
+
+                <article class="ai-coach-banner">
+
+                    <div class="ai-coach-copy">
+
+                        <div class="ai-badge">
+                            <i class="bi bi-stars"></i>
+                            AI FITNESS COACH
+                        </div>
+
+                        <h2>Need a little <span>guidance?</span></h2>
+
+                        <p>
+                            Get quick answers about workouts, nutrition,
+                            hydration, habits and your daily fitness goals.
+                        </p>
+
+                        <button class="primary-button" id="openChatBtn" type="button">
+                            Talk to AI Coach
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="ai-visual" aria-hidden="true">
+                        <div class="ai-ring ring-one"></div>
+                        <div class="ai-ring ring-two"></div>
+                        <div class="ai-core">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                    </div>
+
+                </article>
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 FitAI Coach. Your fitness journey, one day at a time.</p>
+                <span>
+                    Built for the SMIT Mini Hackathon
+                    <i class="bi bi-heart-fill"></i>
+                </span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- =========================================================
+     AI CHAT MODAL
+========================================================== -->
+<div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+
+    <section class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+
+        <header class="chat-header">
+            <div class="chat-brand">
+                <span class="chat-icon"><i class="bi bi-stars"></i></span>
+                <div>
+                    <strong id="chatTitle">FitAI Coach</strong>
+                    <small>Ready to help</small>
+                </div>
+            </div>
+
+            <button class="icon-button" id="closeChatBtn" type="button" aria-label="Close chat">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">
+                <span class="message-avatar"><i class="bi bi-stars"></i></span>
+                <div>
+                    <p>
+                        Hi! I'm your FitAI Coach. Ask me about workouts,
+                        hydration, nutrition or today's habits.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-prompts">
+            <button type="button" class="quick-prompt" data-prompt="What workout should I do?">
+                Workout
+            </button>
+            <button type="button" class="quick-prompt" data-prompt="How much water should I drink?">
+                Hydration
+            </button>
+            <button type="button" class="quick-prompt" data-prompt="What should I eat today?">
+                Nutrition
+            </button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask your coach..."
+                autocomplete="off"
+                aria-label="Message"
+            >
+            <button type="submit" aria-label="Send message">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </form>
+
+    </section>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

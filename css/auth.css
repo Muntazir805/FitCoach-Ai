@@ -1,0 +1,1824 @@
+/* =========================================================
+   FITCOACH AI
+   AUTHENTICATION STYLES
+   ========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+   ========================================================= */
+
+:root {
+
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --primary-soft: #dcfce7;
+
+    --accent: #22c55e;
+
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+
+    --border: #e2e8f0;
+
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+
+    --shadow-sm:
+        0 2px 8px rgba(15, 23, 42, 0.04);
+
+    --shadow-md:
+        0 15px 40px rgba(15, 23, 42, 0.08);
+
+    --shadow-lg:
+        0 30px 80px rgba(15, 23, 42, 0.12);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    --transition:
+        0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   02. DARK THEME
+   ========================================================= */
+
+html[data-theme="dark"] {
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --background: #080d12;
+    --surface: #101820;
+    --surface-soft: #131d26;
+
+    --border: #25323e;
+
+    --primary-soft: rgba(34, 197, 94, 0.12);
+
+    --danger-soft: rgba(220, 38, 38, 0.12);
+
+    --success-soft: rgba(22, 163, 74, 0.12);
+
+    --warning-soft: rgba(217, 119, 6, 0.12);
+
+    --shadow-sm:
+        0 2px 10px rgba(0, 0, 0, 0.15);
+
+    --shadow-md:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+
+    --shadow-lg:
+        0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   03. RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color: var(--text-primary);
+
+    background:
+        var(--background);
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+
+    overflow-x: hidden;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   04. PAGE
+   ========================================================= */
+
+.auth-page {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   05. BACKGROUND
+   ========================================================= */
+
+.auth-background {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+
+.background-orb {
+
+    position: absolute;
+
+    width: 420px;
+
+    height: 420px;
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    opacity: 0.16;
+}
+
+
+.orb-one {
+
+    top: -180px;
+
+    left: -120px;
+
+    background: #22c55e;
+}
+
+
+.orb-two {
+
+    right: -160px;
+
+    bottom: -180px;
+
+    background: #16a34a;
+}
+
+
+.background-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.28;
+
+    background-image:
+        linear-gradient(
+            rgba(100, 116, 139, 0.06) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100, 116, 139, 0.06) 1px,
+            transparent 1px
+        );
+
+    background-size: 48px 48px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 80%
+        );
+}
+
+
+/* =========================================================
+   06. HEADER
+   ========================================================= */
+
+.auth-header {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 22px clamp(20px, 5vw, 72px);
+}
+
+
+.auth-logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+
+.auth-logo strong {
+    color: var(--primary);
+}
+
+
+.logo-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    box-shadow:
+        0 8px 20px
+        rgba(22, 163, 74, 0.22);
+}
+
+
+.auth-header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+.theme-toggle {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    color: var(--text-secondary);
+
+    background: var(--surface);
+
+    transition: var(--transition);
+}
+
+
+.theme-toggle:hover {
+
+    color: var(--primary);
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+
+.back-home {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    background: var(--surface);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+.back-home:hover {
+
+    color: var(--primary);
+
+    border-color: var(--primary);
+
+    transform: translateX(-2px);
+}
+
+
+/* =========================================================
+   07. MAIN AUTH CONTAINER
+   ========================================================= */
+
+.auth-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(1180px, calc(100% - 40px));
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(420px, 500px);
+
+    align-items: center;
+
+    gap: clamp(50px, 8vw, 110px);
+
+    padding: 40px 0 70px;
+}
+
+
+/* =========================================================
+   08. INTRO PANEL
+   ========================================================= */
+
+.auth-intro {
+
+    animation:
+        introReveal
+        0.8s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+
+@keyframes introReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-30px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+.intro-content {
+    max-width: 560px;
+}
+
+
+.eyebrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 22px;
+
+    padding: 8px 12px;
+
+    border: 1px solid
+        rgba(34, 197, 94, 0.2);
+
+    border-radius: 100px;
+
+    color: var(--primary);
+
+    background:
+        var(--primary-soft);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+
+.intro-content h1 {
+
+    margin-bottom: 20px;
+
+    font-size:
+        clamp(40px, 5vw, 64px);
+
+    line-height: 1.02;
+
+    letter-spacing: -2.8px;
+
+    font-weight: 800;
+}
+
+
+.intro-content h1 span {
+
+    display: block;
+
+    color: var(--primary);
+}
+
+
+.intro-description {
+
+    max-width: 520px;
+
+    margin-bottom: 36px;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   09. INTRO FEATURES
+   ========================================================= */
+
+.intro-features {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+.intro-feature {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.feature-icon {
+
+    flex: 0 0 46px;
+
+    width: 46px;
+
+    height: 46px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid
+        rgba(34, 197, 94, 0.18);
+
+    border-radius: 13px;
+
+    color: var(--primary);
+
+    background:
+        var(--primary-soft);
+
+    font-size: 19px;
+}
+
+
+.intro-feature div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.intro-feature strong {
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+.intro-feature small {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   10. TRUST
+   ========================================================= */
+
+.intro-trust {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 38px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.trust-avatars {
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.trust-avatars span {
+
+    width: 31px;
+
+    height: 31px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-left: -7px;
+
+    border: 2px solid var(--background);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    font-size: 9px;
+
+    font-weight: 800;
+}
+
+
+.trust-avatars span:first-child {
+    margin-left: 0;
+}
+
+
+.intro-trust p {
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   11. AUTH CARD
+   ========================================================= */
+
+.auth-card-wrapper {
+
+    animation:
+        cardReveal
+        0.9s
+        0.1s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+
+@keyframes cardReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+.auth-card {
+
+    width: 100%;
+
+    padding: 34px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-xl);
+
+    background:
+        color-mix(
+            in srgb,
+            var(--surface) 94%,
+            transparent
+        );
+
+    box-shadow: var(--shadow-lg);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* =========================================================
+   12. CARD HEADER
+   ========================================================= */
+
+.auth-card-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.mobile-logo {
+
+    display: none;
+}
+
+
+.auth-card-header h2 {
+
+    margin-bottom: 9px;
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+}
+
+
+.auth-card-header p {
+
+    margin: 0 auto;
+
+    max-width: 360px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   13. AUTH TABS
+   ========================================================= */
+
+.auth-tabs {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5px;
+
+    margin-bottom: 25px;
+
+    padding: 4px;
+
+    border-radius: 11px;
+
+    background: var(--surface-soft);
+}
+
+
+.auth-tab {
+
+    padding: 10px 8px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+
+    background: transparent;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+
+.auth-tab:hover {
+
+    color: var(--text-primary);
+}
+
+
+.auth-tab.active {
+
+    color: var(--primary);
+
+    background: var(--surface);
+
+    box-shadow:
+        0 3px 10px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================================
+   14. MESSAGE
+   ========================================================= */
+
+.auth-message {
+
+    display: none;
+
+    margin-bottom: 18px;
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+.auth-message.show {
+    display: flex;
+}
+
+
+.auth-message.success {
+
+    color: var(--success);
+
+    background:
+        var(--success-soft);
+
+    border: 1px solid
+        rgba(22, 163, 74, 0.18);
+}
+
+
+.auth-message.error {
+
+    color: var(--danger);
+
+    background:
+        var(--danger-soft);
+
+    border: 1px solid
+        rgba(220, 38, 38, 0.15);
+}
+
+
+.auth-message.info {
+
+    color: var(--warning);
+
+    background:
+        var(--warning-soft);
+
+    border: 1px solid
+        rgba(217, 119, 6, 0.15);
+}
+
+
+/* =========================================================
+   15. FORMS
+   ========================================================= */
+
+.auth-form {
+
+    display: none;
+
+    animation:
+        formFade
+        0.35s
+        ease
+        both;
+}
+
+
+.auth-form.active {
+    display: block;
+}
+
+
+.auth-form[hidden] {
+    display: none;
+}
+
+
+@keyframes formFade {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+.form-group {
+
+    margin-bottom: 17px;
+}
+
+
+.form-group > label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+.input-wrapper {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.input-wrapper > i {
+
+    position: absolute;
+
+    left: 14px;
+
+    z-index: 2;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+
+    pointer-events: none;
+
+    transition: color 0.25s ease;
+}
+
+
+.input-wrapper input {
+
+    width: 100%;
+
+    height: 46px;
+
+    padding:
+        0 44px
+        0 42px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    color: var(--text-primary);
+
+    background: var(--surface);
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+.input-wrapper input::placeholder {
+
+    color: var(--text-muted);
+}
+
+
+.input-wrapper:focus-within > i {
+
+    color: var(--primary);
+}
+
+
+.input-wrapper input:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(34, 197, 94, 0.1);
+}
+
+
+.input-wrapper input.input-error {
+
+    border-color: var(--danger);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(220, 38, 38, 0.08);
+}
+
+
+.input-wrapper input.input-success {
+
+    border-color: var(--success);
+}
+
+
+/* =========================================================
+   16. PASSWORD TOGGLE
+   ========================================================= */
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 8px;
+
+    width: 34px;
+
+    height: 34px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    color: var(--text-muted);
+
+    background: transparent;
+
+    transition: var(--transition);
+}
+
+
+.password-toggle:hover {
+
+    color: var(--primary);
+
+    background: var(--primary-soft);
+}
+
+
+/* =========================================================
+   17. FIELD ERRORS
+   ========================================================= */
+
+.field-error {
+
+    display: block;
+
+    min-height: 0;
+
+    margin-top: 5px;
+
+    color: var(--danger);
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   18. PASSWORD STRENGTH
+   ========================================================= */
+
+.password-strength {
+
+    margin-top: 9px;
+}
+
+
+.strength-bar {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 4px;
+
+    margin-bottom: 5px;
+}
+
+
+.strength-bar span {
+
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: var(--border);
+
+    transition:
+        background-color 0.3s ease;
+}
+
+
+.password-strength small {
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   19. CHECKBOX
+   ========================================================= */
+
+.custom-check {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin-bottom: 19px;
+}
+
+
+.custom-check .form-check-input {
+
+    flex: 0 0 auto;
+
+    width: 15px;
+
+    height: 15px;
+
+    margin-top: 1px;
+
+    border-color: var(--border);
+
+    background-color: var(--surface);
+
+    cursor: pointer;
+}
+
+
+.custom-check .form-check-input:checked {
+
+    border-color: var(--primary);
+
+    background-color: var(--primary);
+}
+
+
+.custom-check .form-check-input:focus {
+
+    box-shadow:
+        0 0 0 3px
+        rgba(34, 197, 94, 0.1);
+}
+
+
+.custom-check .form-check-label {
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+
+    line-height: 1.55;
+}
+
+
+.custom-check .form-check-label a {
+
+    color: var(--primary);
+
+    font-weight: 700;
+}
+
+
+.custom-check .form-check-label a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   20. SUBMIT BUTTON
+   ========================================================= */
+
+.auth-submit {
+
+    width: 100%;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    box-shadow:
+        0 8px 20px
+        rgba(22, 163, 74, 0.2);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+
+.auth-submit:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 26px
+        rgba(22, 163, 74, 0.28);
+}
+
+
+.auth-submit:active {
+
+    transform:
+        translateY(0)
+        scale(0.99);
+}
+
+
+.auth-submit:disabled {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   21. DEMO NOTE
+   ========================================================= */
+
+.demo-note {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    margin: 14px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+.demo-note i {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   22. LOGIN OPTIONS
+   ========================================================= */
+
+.label-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.forgot-password {
+
+    border: 0;
+
+    padding: 0;
+
+    color: var(--primary);
+
+    background: transparent;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+.login-options {
+
+    margin-top: -2px;
+}
+
+
+/* =========================================================
+   23. DEMO ACCOUNT
+   ========================================================= */
+
+.demo-account {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border: 1px dashed
+        rgba(34, 197, 94, 0.28);
+
+    border-radius: 12px;
+
+    background:
+        var(--primary-soft);
+}
+
+
+.demo-account-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 5px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+}
+
+
+.demo-account p {
+
+    margin-bottom: 11px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+.demo-login-button {
+
+    width: 100%;
+
+    height: 35px;
+
+    border: 1px solid
+        rgba(34, 197, 94, 0.25);
+
+    border-radius: 8px;
+
+    color: var(--primary);
+
+    background: var(--surface);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+
+.demo-login-button:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   24. CARD FOOTER
+   ========================================================= */
+
+.auth-card-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    margin-top: 22px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+    text-align: center;
+}
+
+
+.auth-card-footer i {
+
+    color: var(--primary);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   25. PAGE FOOTER
+   ========================================================= */
+
+.auth-footer {
+
+    position: relative;
+
+    z-index: 2;
+
+    padding:
+        0 20px
+        25px;
+
+    text-align: center;
+}
+
+
+.auth-footer p {
+
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   26. DARK MODE DETAILS
+   ========================================================= */
+
+html[data-theme="dark"] .auth-card {
+
+    background:
+        rgba(16, 24, 32, 0.92);
+
+    border-color:
+        rgba(148, 163, 184, 0.12);
+}
+
+
+html[data-theme="dark"] .auth-tab.active {
+
+    box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.25);
+}
+
+
+html[data-theme="dark"] .input-wrapper input {
+
+    background: #0c131a;
+}
+
+
+html[data-theme="dark"] .back-home,
+html[data-theme="dark"] .theme-toggle {
+
+    background: var(--surface);
+}
+
+
+/* =========================================================
+   27. RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .auth-container {
+
+        grid-template-columns: 1fr;
+
+        max-width: 560px;
+
+        gap: 45px;
+
+        padding-top: 30px;
+    }
+
+
+    .auth-intro {
+
+        text-align: center;
+    }
+
+
+    .intro-content {
+
+        max-width: 600px;
+
+        margin: 0 auto;
+    }
+
+
+    .intro-content h1 {
+
+        font-size:
+            clamp(38px, 7vw, 54px);
+    }
+
+
+    .intro-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+    }
+
+
+    .intro-features {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        text-align: left;
+    }
+
+
+    .intro-feature {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        text-align: left;
+    }
+
+
+    .intro-trust {
+
+        justify-content: center;
+    }
+}
+
+
+/* =========================================================
+   28. RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 575px) {
+
+    .auth-header {
+
+        padding:
+            17px 18px;
+    }
+
+
+    .auth-logo {
+
+        font-size: 17px;
+    }
+
+
+    .auth-logo .logo-icon {
+
+        width: 34px;
+
+        height: 34px;
+    }
+
+
+    .back-home {
+
+        width: 40px;
+
+        height: 40px;
+
+        justify-content: center;
+
+        padding: 0;
+
+        border-radius: 50%;
+    }
+
+
+    .back-home span {
+        display: none;
+    }
+
+
+    .auth-container {
+
+        width:
+            min(
+                100% - 28px,
+                500px
+            );
+
+        padding:
+            25px 0
+            45px;
+
+        gap: 35px;
+    }
+
+
+    .intro-content h1 {
+
+        font-size: 38px;
+
+        letter-spacing: -1.8px;
+    }
+
+
+    .intro-description {
+
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .intro-features {
+
+        display: flex;
+
+        text-align: left;
+
+        gap: 14px;
+    }
+
+
+    .intro-feature {
+
+        flex-direction: row;
+
+        align-items: center;
+    }
+
+
+    .intro-feature small {
+
+        display: none;
+    }
+
+
+    .intro-trust {
+
+        margin-top: 25px;
+    }
+
+
+    .auth-card {
+
+        padding: 24px 19px;
+
+        border-radius: 18px;
+    }
+
+
+    .auth-card-header h2 {
+
+        font-size: 21px;
+    }
+
+
+    .mobile-logo {
+
+        display: flex;
+
+        justify-content: center;
+
+        margin-bottom: 14px;
+    }
+
+
+    .mobile-logo .logo-icon {
+
+        width: 42px;
+
+        height: 42px;
+    }
+
+
+    .auth-footer {
+
+        padding-bottom: 20px;
+    }
+}
+
+
+/* =========================================================
+   29. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}

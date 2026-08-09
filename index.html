@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="FitCoach AI is your personal fitness companion for smarter workouts, nutrition, habits and progress tracking.">
+
+    <meta name="keywords"
+        content="FitCoach AI, fitness coach, workout planner, BMI calculator, calorie calculator, fitness tracker">
+
+    <meta name="author" content="FitCoach AI">
+
+    <title>FitCoach AI — Train Smarter. Live Stronger.</title>
+
+    <!-- ================================
+         Bootstrap CSS
+    ================================= -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- ================================
+         Bootstrap Icons
+    ================================= -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- ================================
+         Google Font
+    ================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ================================
+         Custom CSS
+    ================================= -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         PAGE WRAPPER
+    ====================================================== -->
+    <div class="site-wrapper">
+
+        <!-- =================================================
+             NAVBAR
+        ================================================== -->
+        <header class="site-header">
+
+            <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+
+                <div class="container">
+
+                    <!-- Brand -->
+                    <a class="navbar-brand d-flex align-items-center gap-2"
+                        href="#home"
+                        aria-label="FitCoach AI Home">
+
+                        <span class="brand-icon">
+                            <i class="bi bi-activity"></i>
+                        </span>
+
+                        <span class="brand-name">
+                            FitCoach<span>AI</span>
+                        </span>
+
+                    </a>
+
+                    <!-- Mobile Toggle -->
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                    <!-- Navigation -->
+                    <div class="collapse navbar-collapse" id="mainNavigation">
+
+                        <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#home">
+                                    Home
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#features">
+                                    Features
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#how-it-works">
+                                    How It Works
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#dashboard-preview">
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#about">
+                                    About
+                                </a>
+                            </li>
+
+                        </ul>
+
+                        <!-- Navbar Actions -->
+                        <div class="navbar-actions d-flex align-items-center gap-2">
+
+                            <!-- Theme Toggle -->
+                            <button
+                                class="theme-toggle"
+                                id="themeToggle"
+                                type="button"
+                                aria-label="Switch to dark mode"
+                                title="Toggle theme">
+
+                                <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+
+                            </button>
+
+                            <a href="auth.html" class="btn btn-login">
+                                Login
+                            </a>
+
+                            <a href="#get-started" class="btn btn-primary-custom">
+                                Get Started
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </nav>
+
+        </header>
+
+
+        <main>
+
+            <!-- =================================================
+                 HERO SECTION
+            ================================================== -->
+            <section class="hero-section" id="home">
+
+                <div class="hero-background-shape shape-one"></div>
+                <div class="hero-background-shape shape-two"></div>
+
+                <div class="container">
+
+                    <div class="row align-items-center g-5">
+
+                        <!-- Hero Content -->
+                        <div class="col-lg-6">
+
+                            <div class="hero-content">
+
+                                <!-- Eyebrow -->
+                                <div class="hero-eyebrow">
+                                    <span class="status-dot"></span>
+                                    Your smarter fitness journey starts here
+                                </div>
+
+                                <!-- Heading -->
+                                <h1 class="hero-title">
+                                    Train smarter.
+                                    <span>Live stronger.</span>
+                                </h1>
+
+                                <!-- Description -->
+                                <p class="hero-description">
+                                    FitCoach AI helps you understand your body,
+                                    choose the right goals, build better habits,
+                                    follow personalized workouts and track your
+                                    progress — all in one place.
+                                </p>
+
+                                <!-- CTA -->
+                                <div class="hero-actions">
+
+                                    <a href="#get-started"
+                                        class="btn btn-primary-custom btn-lg">
+
+                                        Start Your Journey
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </a>
+
+                                    <a href="#how-it-works"
+                                        class="btn btn-outline-custom btn-lg">
+
+                                        <i class="bi bi-play-circle"></i>
+                                        See How It Works
+
+                                    </a>
+
+                                </div>
+
+                                <!-- Trust Indicators -->
+                                <div class="hero-trust">
+
+                                    <div class="trust-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Beginner Friendly
+                                    </div>
+
+                                    <div class="trust-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Personalized Plans
+                                    </div>
+
+                                    <div class="trust-item">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Progress Tracking
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Hero Visual -->
+                        <div class="col-lg-6">
+
+                            <div class="hero-visual">
+
+                                <div class="hero-image-wrapper">
+
+                                    <img
+                                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85"
+                                        alt="Modern gym with fitness equipment"
+                                        class="hero-image">
+
+                                    <div class="image-overlay"></div>
+
+                                </div>
+
+
+                                <!-- Health Score Card -->
+                                <div class="floating-card health-score-card">
+
+                                    <div class="floating-icon success-icon">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                    </div>
+
+                                    <div>
+                                        <span class="floating-label">
+                                            Health Score
+                                        </span>
+
+                                        <strong>
+                                            Good
+                                        </strong>
+                                    </div>
+
+                                    <div class="score-ring">
+                                        <span>82</span>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Workout Card -->
+                                <div class="floating-card workout-mini-card">
+
+                                    <div class="mini-card-header">
+
+                                        <span>
+                                            Today's Workout
+                                        </span>
+
+                                        <i class="bi bi-three-dots"></i>
+
+                                    </div>
+
+                                    <div class="mini-workout">
+
+                                        <div class="workout-icon">
+                                            <i class="bi bi-lightning-charge-fill"></i>
+                                        </div>
+
+                                        <div>
+                                            <strong>
+                                                Full Body Strength
+                                            </strong>
+
+                                            <small>
+                                                6 exercises · 35 min
+                                            </small>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="progress">
+                                        <div
+                                            class="progress-bar"
+                                            role="progressbar"
+                                            style="width: 72%"
+                                            aria-valuenow="72"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100">
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 QUICK METRICS
+            ================================================== -->
+            <section class="metrics-section">
+
+                <div class="container">
+
+                    <div class="metrics-wrapper">
+
+                        <div class="metric-item">
+
+                            <div class="metric-icon">
+                                <i class="bi bi-calculator"></i>
+                            </div>
+
+                            <div>
+                                <strong>BMI</strong>
+                                <span>Know your body</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="metric-item">
+
+                            <div class="metric-icon">
+                                <i class="bi bi-fire"></i>
+                            </div>
+
+                            <div>
+                                <strong>Calories</strong>
+                                <span>Understand your needs</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="metric-item">
+
+                            <div class="metric-icon">
+                                <i class="bi bi-bar-chart-line"></i>
+                            </div>
+
+                            <div>
+                                <strong>Progress</strong>
+                                <span>See your improvement</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="metric-item">
+
+                            <div class="metric-icon">
+                                <i class="bi bi-robot"></i>
+                            </div>
+
+                            <div>
+                                <strong>AI Coach</strong>
+                                <span>Get instant guidance</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FEATURES SECTION
+            ================================================== -->
+            <section class="section-padding features-section" id="features">
+
+                <div class="container">
+
+                    <!-- Section Heading -->
+                    <div class="section-heading text-center mx-auto">
+
+                        <span class="section-label">
+                            WHAT YOU GET
+                        </span>
+
+                        <h2>
+                            Everything you need to
+                            <span>stay on track.</span>
+                        </h2>
+
+                        <p>
+                            From your first fitness goal to your daily progress,
+                            FitCoach AI keeps the important things simple,
+                            organized and actionable.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Feature Grid -->
+                    <div class="row g-4 mt-4">
+
+                        <!-- BMI -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon green">
+                                        <i class="bi bi-calculator-fill"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        01
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    BMI Calculator
+                                </h3>
+
+                                <p>
+                                    Enter your height and weight to calculate
+                                    your BMI and understand your current
+                                    weight category.
+                                </p>
+
+                                <a href="#calculator" class="feature-link">
+                                    Calculate BMI
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Calories -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon orange">
+                                        <i class="bi bi-fire"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        02
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    Calorie Calculator
+                                </h3>
+
+                                <p>
+                                    Estimate your daily calorie needs based
+                                    on your body information, activity level
+                                    and fitness goal.
+                                </p>
+
+                                <a href="#calculator" class="feature-link">
+                                    Estimate Calories
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Workout -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon blue">
+                                        <i class="bi bi-person-arms-up"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        03
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    Workout Plans
+                                </h3>
+
+                                <p>
+                                    Choose a workout plan based on your goal,
+                                    experience level and available training
+                                    time.
+                                </p>
+
+                                <a href="#plans" class="feature-link">
+                                    Explore Plans
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Diet -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon purple">
+                                        <i class="bi bi-egg-fried"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        04
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    Diet Guidance
+                                </h3>
+
+                                <p>
+                                    Discover simple meal suggestions designed
+                                    around your fitness goal and daily
+                                    calorie target.
+                                </p>
+
+                                <a href="#diet" class="feature-link">
+                                    View Diet Plans
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Habit -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon teal">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        05
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    Daily Habits
+                                </h3>
+
+                                <p>
+                                    Track water, meals, workouts and other
+                                    small habits that build long-term
+                                    consistency.
+                                </p>
+
+                                <a href="#tracker" class="feature-link">
+                                    Track Habits
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- AI Coach -->
+                        <div class="col-md-6 col-xl-4">
+
+                            <article class="feature-card feature-card-highlight">
+
+                                <div class="feature-card-top">
+
+                                    <div class="feature-icon dark">
+                                        <i class="bi bi-robot"></i>
+                                    </div>
+
+                                    <span class="feature-number">
+                                        06
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    AI Coach
+                                </h3>
+
+                                <p>
+                                    Ask fitness-related questions and get
+                                    helpful predefined guidance through the
+                                    built-in coach interface.
+                                </p>
+
+                                <a href="#coach" class="feature-link">
+                                    Meet Your Coach
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 HOW IT WORKS
+            ================================================== -->
+            <section class="section-padding process-section" id="how-it-works">
+
+                <div class="container">
+
+                    <div class="row align-items-center g-5">
+
+                        <!-- Image -->
+                        <div class="col-lg-5">
+
+                            <div class="process-image-wrapper">
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
+                                    alt="Person exercising during a fitness workout"
+                                    class="process-image">
+
+                                <div class="experience-card">
+
+                                    <strong>
+                                        30+
+                                    </strong>
+
+                                    <span>
+                                        fitness activities
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Content -->
+                        <div class="col-lg-7">
+
+                            <div class="section-heading section-heading-left">
+
+                                <span class="section-label">
+                                    SIMPLE PROCESS
+                                </span>
+
+                                <h2>
+                                    Your fitness journey,
+                                    <span>made simple.</span>
+                                </h2>
+
+                                <p>
+                                    You don't need complicated spreadsheets
+                                    or dozens of apps. FitCoach AI brings
+                                    your essential fitness tools together.
+                                </p>
+
+                            </div>
+
+
+                            <div class="steps-list">
+
+                                <!-- Step 1 -->
+                                <div class="step-item">
+
+                                    <div class="step-number">
+                                        01
+                                    </div>
+
+                                    <div class="step-content">
+
+                                        <h3>
+                                            Tell us about yourself
+                                        </h3>
+
+                                        <p>
+                                            Create your profile and share your
+                                            basic information, experience level
+                                            and fitness goal.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Step 2 -->
+                                <div class="step-item">
+
+                                    <div class="step-number">
+                                        02
+                                    </div>
+
+                                    <div class="step-content">
+
+                                        <h3>
+                                            Choose your plan
+                                        </h3>
+
+                                        <p>
+                                            Select workouts, nutrition guidance
+                                            and habits that match what you want
+                                            to achieve.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Step 3 -->
+                                <div class="step-item">
+
+                                    <div class="step-number">
+                                        03
+                                    </div>
+
+                                    <div class="step-content">
+
+                                        <h3>
+                                            Track and improve
+                                        </h3>
+
+                                        <p>
+                                            Complete your daily activities,
+                                            maintain your streak and monitor
+                                            your progress over time.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DASHBOARD PREVIEW
+            ================================================== -->
+            <section class="section-padding dashboard-section"
+                id="dashboard-preview">
+
+                <div class="container">
+
+                    <div class="section-heading text-center mx-auto">
+
+                        <span class="section-label">
+                            YOUR DAILY DASHBOARD
+                        </span>
+
+                        <h2>
+                            See your progress at a
+                            <span>glance.</span>
+                        </h2>
+
+                        <p>
+                            Your most important daily metrics stay visible,
+                            so you always know what you've completed and
+                            what still needs attention.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Dashboard Preview -->
+                    <div class="dashboard-preview mt-5">
+
+                        <!-- Dashboard Header -->
+                        <div class="dashboard-header">
+
+                            <div>
+                                <span class="dashboard-greeting">
+                                    Good morning
+                                </span>
+
+                                <h3>
+                                    Ready for today's workout?
+                                </h3>
+                            </div>
+
+                            <div class="dashboard-date">
+                                <i class="bi bi-calendar3"></i>
+                                Today
+                            </div>
+
+                        </div>
+
+
+                        <!-- Dashboard Stats -->
+                        <div class="row g-3">
+
+                            <!-- Calories -->
+                            <div class="col-md-6 col-xl-3">
+
+                                <div class="dashboard-stat">
+
+                                    <div class="stat-header">
+
+                                        <span>
+                                            Calories
+                                        </span>
+
+                                        <i class="bi bi-fire"></i>
+
+                                    </div>
+
+                                    <strong>
+                                        1,840
+                                        <small>/ 2,200 kcal</small>
+                                    </strong>
+
+                                    <div class="progress stat-progress">
+                                        <div
+                                            class="progress-bar"
+                                            style="width: 84%">
+                                        </div>
+                                    </div>
+
+                                    <span class="stat-footer">
+                                        360 kcal remaining
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Water -->
+                            <div class="col-md-6 col-xl-3">
+
+                                <div class="dashboard-stat">
+
+                                    <div class="stat-header">
+
+                                        <span>
+                                            Water
+                                        </span>
+
+                                        <i class="bi bi-droplet-fill"></i>
+
+                                    </div>
+
+                                    <strong>
+                                        6
+                                        <small>/ 8 glasses</small>
+                                    </strong>
+
+                                    <div class="water-drops">
+
+                                        <span class="filled"></span>
+                                        <span class="filled"></span>
+                                        <span class="filled"></span>
+                                        <span class="filled"></span>
+                                        <span class="filled"></span>
+                                        <span class="filled"></span>
+                                        <span></span>
+                                        <span></span>
+
+                                    </div>
+
+                                    <span class="stat-footer">
+                                        2 glasses remaining
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Workout -->
+                            <div class="col-md-6 col-xl-3">
+
+                                <div class="dashboard-stat">
+
+                                    <div class="stat-header">
+
+                                        <span>
+                                            Workout
+                                        </span>
+
+                                        <i class="bi bi-lightning-fill"></i>
+
+                                    </div>
+
+                                    <strong>
+                                        35
+                                        <small>/ 45 min</small>
+                                    </strong>
+
+                                    <div class="progress stat-progress">
+                                        <div
+                                            class="progress-bar"
+                                            style="width: 78%">
+                                        </div>
+                                    </div>
+
+                                    <span class="stat-footer">
+                                        Almost there
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Streak -->
+                            <div class="col-md-6 col-xl-3">
+
+                                <div class="dashboard-stat">
+
+                                    <div class="stat-header">
+
+                                        <span>
+                                            Streak
+                                        </span>
+
+                                        <i class="bi bi-trophy-fill"></i>
+
+                                    </div>
+
+                                    <strong>
+                                        12
+                                        <small>days</small>
+                                    </strong>
+
+                                    <div class="streak-dots">
+
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+                                        <span class="active"></span>
+
+                                    </div>
+
+                                    <span class="stat-footer">
+                                        Keep the streak alive
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Dashboard Bottom -->
+                        <div class="dashboard-bottom mt-3">
+
+                            <div class="today-plan">
+
+                                <div class="dashboard-card-title">
+
+                                    <div>
+                                        <span>
+                                            TODAY'S PLAN
+                                        </span>
+
+                                        <h4>
+                                            Full Body Strength
+                                        </h4>
+                                    </div>
+
+                                    <a href="#plans">
+                                        View plan
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                </div>
+
+                                <div class="plan-exercises">
+
+                                    <div class="exercise-item">
+                                        <span class="exercise-check checked">
+                                            <i class="bi bi-check"></i>
+                                        </span>
+
+                                        <span>
+                                            Warm-up
+                                        </span>
+
+                                        <small>
+                                            5 min
+                                        </small>
+                                    </div>
+
+                                    <div class="exercise-item">
+                                        <span class="exercise-check checked">
+                                            <i class="bi bi-check"></i>
+                                        </span>
+
+                                        <span>
+                                            Squats
+                                        </span>
+
+                                        <small>
+                                            3 × 12
+                                        </small>
+                                    </div>
+
+                                    <div class="exercise-item">
+                                        <span class="exercise-check">
+                                        </span>
+
+                                        <span>
+                                            Push-ups
+                                        </span>
+
+                                        <small>
+                                            3 × 10
+                                        </small>
+                                    </div>
+
+                                    <div class="exercise-item">
+                                        <span class="exercise-check">
+                                        </span>
+
+                                        <span>
+                                            Plank
+                                        </span>
+
+                                        <small>
+                                            3 × 30 sec
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Coach -->
+                            <div class="coach-preview">
+
+                                <div class="coach-icon">
+                                    <i class="bi bi-robot"></i>
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        FITCOACH AI
+                                    </span>
+
+                                    <h4>
+                                        Need a little motivation?
+                                    </h4>
+
+                                    <p>
+                                        You've completed 78% of today's
+                                        workout. Finish strong.
+                                    </p>
+
+                                    <button class="coach-button">
+                                        Chat with Coach
+                                        <i class="bi bi-arrow-right"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ABOUT / VALUE SECTION
+            ================================================== -->
+            <section class="section-padding about-section" id="about">
+
+                <div class="container">
+
+                    <div class="row align-items-center g-5">
+
+                        <div class="col-lg-6">
+
+                            <div class="section-heading section-heading-left">
+
+                                <span class="section-label">
+                                    BUILT FOR CONSISTENCY
+                                </span>
+
+                                <h2>
+                                    Fitness is not about
+                                    <span>being perfect.</span>
+                                </h2>
+
+                                <p>
+                                    It is about making better choices
+                                    consistently. FitCoach AI gives you a
+                                    simple system to understand your body,
+                                    plan your day and keep moving forward.
+                                </p>
+
+                            </div>
+
+
+                            <div class="about-points">
+
+                                <div class="about-point">
+
+                                    <div class="about-point-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            One place for your fitness data
+                                        </strong>
+
+                                        <p>
+                                            Keep your goals, calculations,
+                                            plans and daily tracking together.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="about-point">
+
+                                    <div class="about-point-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Simple enough to use every day
+                                        </strong>
+
+                                        <p>
+                                            Clear information without
+                                            overwhelming charts or complicated
+                                            tools.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="about-point">
+
+                                    <div class="about-point-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Built around your goals
+                                        </strong>
+
+                                        <p>
+                                            Whether you want to lose weight,
+                                            build muscle or stay active.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-lg-6">
+
+                            <div class="about-visual">
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+                                    alt="Healthy nutritious meal prepared for fitness"
+                                    class="about-image">
+
+                                <div class="nutrition-card">
+
+                                    <div class="nutrition-icon">
+                                        <i class="bi bi-apple"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            Nutrition
+                                        </span>
+
+                                        <strong>
+                                            Balanced choices
+                                        </strong>
+
+                                    </div>
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CTA SECTION
+            ================================================== -->
+            <section class="cta-section" id="get-started">
+
+                <div class="container">
+
+                    <div class="cta-wrapper">
+
+                        <div class="cta-content">
+
+                            <span class="section-label">
+                                START TODAY
+                            </span>
+
+                            <h2>
+                                Your stronger self
+                                <span>starts with one step.</span>
+                            </h2>
+
+                            <p>
+                                Set your goal, understand your numbers and
+                                start building habits that last.
+                            </p>
+
+                            <a href="auth.html"
+                                class="btn btn-light-custom btn-lg">
+
+                                Create Free Profile
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="cta-decoration">
+
+                            <div class="cta-circle circle-one"></div>
+                            <div class="cta-circle circle-two"></div>
+                            <i class="bi bi-activity"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+        <footer class="site-footer">
+
+            <div class="container">
+
+                <div class="footer-main">
+
+                    <!-- Footer Brand -->
+                    <div class="footer-brand">
+
+                        <a href="#home"
+                            class="navbar-brand d-flex align-items-center gap-2">
+
+                            <span class="brand-icon">
+                                <i class="bi bi-activity"></i>
+                            </span>
+
+                            <span class="brand-name">
+                                FitCoach<span>AI</span>
+                            </span>
+
+                        </a>
+
+                        <p>
+                            A simple fitness companion for smarter workouts,
+                            better habits and measurable progress.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Product -->
+                    <div class="footer-column">
+
+                        <h3>
+                            Product
+                        </h3>
+
+                        <a href="#features">
+                            Features
+                        </a>
+
+                        <a href="#dashboard-preview">
+                            Dashboard
+                        </a>
+
+                        <a href="#plans">
+                            Workout Plans
+                        </a>
+
+                        <a href="#diet">
+                            Diet Plans
+                        </a>
+
+                    </div>
+
+
+                    <!-- Tools -->
+                    <div class="footer-column">
+
+                        <h3>
+                            Tools
+                        </h3>
+
+                        <a href="#calculator">
+                            BMI Calculator
+                        </a>
+
+                        <a href="#calculator">
+                            Calorie Calculator
+                        </a>
+
+                        <a href="#tracker">
+                            Habit Tracker
+                        </a>
+
+                        <a href="#coach">
+                            AI Coach
+                        </a>
+
+                    </div>
+
+
+                    <!-- Social -->
+                    <div class="footer-column">
+
+                        <h3>
+                            Connect
+                        </h3>
+
+                        <div class="footer-socials">
+
+                            <a href="#" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+
+                            <a href="#" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+
+                            <a href="#" aria-label="GitHub">
+                                <i class="bi bi-github"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+
+                    <span>
+                        © 2026 FitCoach AI. Built for the SMIT Mini Hackathon.
+                    </span>
+
+                    <div>
+
+                        <a href="#">
+                            Privacy
+                        </a>
+
+                        <a href="#">
+                            Terms
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =====================================================
+         Bootstrap JS
+    ====================================================== -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- =====================================================
+         Main JavaScript
+    ====================================================== -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

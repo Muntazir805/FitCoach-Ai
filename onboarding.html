@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Set up your personal FitCoach AI fitness profile."
+    >
+
+    <meta
+        name="theme-color"
+        content="#ffffff"
+    >
+
+    <title>FitCoach AI — Set Up Your Profile</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+         ===================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+         ===================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         BOOTSTRAP ICONS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- =====================================================
+         CUSTOM CSS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/onboarding.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         PAGE
+         ===================================================== -->
+
+    <main class="onboarding-page">
+
+
+        <!-- =================================================
+             BACKGROUND
+             ================================================= -->
+
+        <div
+            class="onboarding-background"
+            aria-hidden="true"
+        >
+
+            <div class="background-orb orb-one"></div>
+
+            <div class="background-orb orb-two"></div>
+
+            <div class="background-grid"></div>
+
+        </div>
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="onboarding-header">
+
+
+            <a
+                href="index.html"
+                class="onboarding-logo"
+                aria-label="FitCoach AI Home"
+            >
+
+                <span class="logo-icon">
+
+                    <i class="bi bi-activity"></i>
+
+                </span>
+
+                <span>
+                    FitCoach <strong>AI</strong>
+                </span>
+
+            </a>
+
+
+            <div class="header-actions">
+
+
+                <div class="save-status">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Your progress is saved automatically
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Switch to dark mode"
+                    title="Switch to dark mode"
+                >
+
+                    <i class="bi bi-moon-stars-fill"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             MAIN CONTENT
+             ================================================= -->
+
+        <section class="onboarding-container">
+
+
+            <!-- =============================================
+                 PROGRESS
+                 ============================================= -->
+
+            <div
+                class="progress-section"
+                aria-label="Profile setup progress"
+            >
+
+                <div class="progress-top">
+
+                    <span id="stepLabel">
+                        Step 1 of 2
+                    </span>
+
+                    <span id="progressPercentage">
+                        50%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+
+                <div class="progress-steps">
+
+
+                    <div
+                        class="progress-step active"
+                        id="progressStep1"
+                    >
+
+                        <span>
+                            1
+                        </span>
+
+                        <strong>
+                            About You
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="progress-step"
+                        id="progressStep2"
+                    >
+
+                        <span>
+                            2
+                        </span>
+
+                        <strong>
+                            Your Goals
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 ONBOARDING CARD
+                 ============================================= -->
+
+            <div class="onboarding-card">
+
+
+                <!-- =========================================
+                     STEP 1
+                     ========================================= -->
+
+                <section
+                    class="onboarding-step active"
+                    id="stepOne"
+                >
+
+
+                    <div class="step-header">
+
+                        <div class="step-icon">
+
+                            <i class="bi bi-person-vcard"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="step-eyebrow">
+                                LET'S GET TO KNOW YOU
+                            </span>
+
+                            <h1>
+                                Tell us a little
+                                <span>about yourself.</span>
+                            </h1>
+
+                            <p>
+                                This information helps us calculate
+                                your BMI and create more relevant
+                                fitness recommendations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         BASIC INFORMATION
+                         ===================================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+
+                            <span class="section-number">
+                                01
+                            </span>
+
+                            <div>
+
+                                <h2>
+                                    Basic Information
+                                </h2>
+
+                                <p>
+                                    Use your current details for
+                                    more accurate recommendations.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <!-- AGE -->
+
+                            <div class="form-group">
+
+                                <label for="age">
+
+                                    Age
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <input
+                                        type="number"
+                                        id="age"
+                                        min="13"
+                                        max="100"
+                                        placeholder="e.g. 24"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        years
+                                    </span>
+
+                                </div>
+
+
+                                <small
+                                    class="field-error"
+                                    id="ageError"
+                                ></small>
+
+                            </div>
+
+
+                            <!-- GENDER -->
+
+                            <div class="form-group">
+
+                                <label>
+
+                                    Gender
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div
+                                    class="choice-grid gender-grid"
+                                    role="radiogroup"
+                                    aria-label="Gender"
+                                >
+
+
+                                    <label class="choice-card">
+
+                                        <input
+                                            type="radio"
+                                            name="gender"
+                                            value="male"
+                                        >
+
+                                        <span class="choice-content">
+
+                                            <i class="bi bi-person"></i>
+
+                                            <strong>
+                                                Male
+                                            </strong>
+
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="choice-card">
+
+                                        <input
+                                            type="radio"
+                                            name="gender"
+                                            value="female"
+                                        >
+
+                                        <span class="choice-content">
+
+                                            <i class="bi bi-person-standing-dress"></i>
+
+                                            <strong>
+                                                Female
+                                            </strong>
+
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="choice-card">
+
+                                        <input
+                                            type="radio"
+                                            name="gender"
+                                            value="other"
+                                        >
+
+                                        <span class="choice-content">
+
+                                            <i class="bi bi-person-standing"></i>
+
+                                            <strong>
+                                                Other
+                                            </strong>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <small
+                                    class="field-error"
+                                    id="genderError"
+                                ></small>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         BODY MEASUREMENTS
+                         ===================================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+
+                            <span class="section-number">
+                                02
+                            </span>
+
+                            <div>
+
+                                <h2>
+                                    Body Measurements
+                                </h2>
+
+                                <p>
+                                    We'll use these measurements
+                                    to calculate your BMI.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <!-- HEIGHT -->
+
+                            <div class="form-group">
+
+                                <label for="height">
+
+                                    Height
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-rulers"></i>
+
+                                    <input
+                                        type="number"
+                                        id="height"
+                                        min="100"
+                                        max="250"
+                                        placeholder="e.g. 175"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        cm
+                                    </span>
+
+                                </div>
+
+
+                                <small
+                                    class="field-help"
+                                >
+                                    Enter your height in centimeters.
+                                </small>
+
+
+                                <small
+                                    class="field-error"
+                                    id="heightError"
+                                ></small>
+
+                            </div>
+
+
+                            <!-- WEIGHT -->
+
+                            <div class="form-group">
+
+                                <label for="weight">
+
+                                    Weight
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-speedometer2"></i>
+
+                                    <input
+                                        type="number"
+                                        id="weight"
+                                        min="25"
+                                        max="300"
+                                        step="0.1"
+                                        placeholder="e.g. 70"
+                                        required
+                                    >
+
+                                    <span class="input-unit">
+                                        kg
+                                    </span>
+
+                                </div>
+
+
+                                <small
+                                    class="field-help"
+                                >
+                                    Enter your current weight.
+                                </small>
+
+
+                                <small
+                                    class="field-error"
+                                    id="weightError"
+                                ></small>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NEXT -->
+
+                    <div class="step-actions">
+
+                        <a
+                            href="index.html"
+                            class="secondary-button"
+                        >
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Back
+
+                        </a>
+
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="nextStepButton"
+                        >
+
+                            Continue
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 2
+                     ========================================= -->
+
+                <section
+                    class="onboarding-step"
+                    id="stepTwo"
+                    hidden
+                >
+
+
+                    <div class="step-header">
+
+                        <div class="step-icon">
+
+                            <i class="bi bi-bullseye"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="step-eyebrow">
+                                MAKE IT PERSONAL
+                            </span>
+
+                            <h1>
+                                What are you
+                                <span>working toward?</span>
+                            </h1>
+
+                            <p>
+                                Choose your activity level and
+                                primary fitness goal. You can
+                                change these later.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         ACTIVITY LEVEL
+                         ===================================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+
+                            <span class="section-number">
+                                03
+                            </span>
+
+                            <div>
+
+                                <h2>
+                                    Daily Activity
+                                </h2>
+
+                                <p>
+                                    How active are you on a typical day?
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="activity-options"
+                            role="radiogroup"
+                            aria-label="Activity level"
+                        >
+
+
+                            <label class="activity-card">
+
+                                <input
+                                    type="radio"
+                                    name="activityLevel"
+                                    value="sedentary"
+                                >
+
+
+                                <span class="activity-icon">
+
+                                    <i class="bi bi-laptop"></i>
+
+                                </span>
+
+
+                                <span class="activity-content">
+
+                                    <strong>
+                                        Sedentary
+                                    </strong>
+
+                                    <small>
+                                        Little exercise or mostly
+                                        sitting during the day.
+                                    </small>
+
+                                </span>
+
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="activity-card">
+
+                                <input
+                                    type="radio"
+                                    name="activityLevel"
+                                    value="light"
+                                >
+
+
+                                <span class="activity-icon">
+
+                                    <i class="bi bi-person-walking"></i>
+
+                                </span>
+
+
+                                <span class="activity-content">
+
+                                    <strong>
+                                        Lightly Active
+                                    </strong>
+
+                                    <small>
+                                        Light exercise or sports
+                                        1–3 days per week.
+                                    </small>
+
+                                </span>
+
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="activity-card">
+
+                                <input
+                                    type="radio"
+                                    name="activityLevel"
+                                    value="moderate"
+                                >
+
+
+                                <span class="activity-icon">
+
+                                    <i class="bi bi-person-running"></i>
+
+                                </span>
+
+
+                                <span class="activity-content">
+
+                                    <strong>
+                                        Moderately Active
+                                    </strong>
+
+                                    <small>
+                                        Exercise or sports
+                                        3–5 days per week.
+                                    </small>
+
+                                </span>
+
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="activity-card">
+
+                                <input
+                                    type="radio"
+                                    name="activityLevel"
+                                    value="very-active"
+                                >
+
+
+                                <span class="activity-icon">
+
+                                    <i class="bi bi-lightning-charge"></i>
+
+                                </span>
+
+
+                                <span class="activity-content">
+
+                                    <strong>
+                                        Very Active
+                                    </strong>
+
+                                    <small>
+                                        Hard exercise or sports
+                                        6–7 days per week.
+                                    </small>
+
+                                </span>
+
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="activity-card">
+
+                                <input
+                                    type="radio"
+                                    name="activityLevel"
+                                    value="athlete"
+                                >
+
+
+                                <span class="activity-icon">
+
+                                    <i class="bi bi-trophy"></i>
+
+                                </span>
+
+
+                                <span class="activity-content">
+
+                                    <strong>
+                                        Athlete Level
+                                    </strong>
+
+                                    <small>
+                                        Intense training or physical
+                                        work most days.
+                                    </small>
+
+                                </span>
+
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                        </div>
+
+
+                        <small
+                            class="field-error"
+                            id="activityError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         FITNESS GOAL
+                         ===================================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-title">
+
+                            <span class="section-number">
+                                04
+                            </span>
+
+                            <div>
+
+                                <h2>
+                                    Primary Fitness Goal
+                                </h2>
+
+                                <p>
+                                    What's the main result you want
+                                    to achieve?
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="goal-grid"
+                            role="radiogroup"
+                            aria-label="Fitness goal"
+                        >
+
+
+                            <label class="goal-card">
+
+                                <input
+                                    type="radio"
+                                    name="fitnessGoal"
+                                    value="lose-weight"
+                                >
+
+                                <span class="goal-icon">
+
+                                    <i class="bi bi-graph-down-arrow"></i>
+
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Lose Weight
+                                    </strong>
+
+                                    <small>
+                                        Reduce body fat and build
+                                        healthier habits.
+                                    </small>
+
+                                </span>
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="goal-card">
+
+                                <input
+                                    type="radio"
+                                    name="fitnessGoal"
+                                    value="build-muscle"
+                                >
+
+                                <span class="goal-icon">
+
+                                    <i class="bi bi-activity"></i>
+
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Build Muscle
+                                    </strong>
+
+                                    <small>
+                                        Increase strength and
+                                        lean muscle mass.
+                                    </small>
+
+                                </span>
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="goal-card">
+
+                                <input
+                                    type="radio"
+                                    name="fitnessGoal"
+                                    value="stay-fit"
+                                >
+
+                                <span class="goal-icon">
+
+                                    <i class="bi bi-heart-pulse"></i>
+
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Stay Fit
+                                    </strong>
+
+                                    <small>
+                                        Maintain your health,
+                                        fitness, and energy.
+                                    </small>
+
+                                </span>
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="goal-card">
+
+                                <input
+                                    type="radio"
+                                    name="fitnessGoal"
+                                    value="improve-endurance"
+                                >
+
+                                <span class="goal-icon">
+
+                                    <i class="bi bi-wind"></i>
+
+                                </span>
+
+                                <span>
+
+                                    <strong>
+                                        Improve Endurance
+                                    </strong>
+
+                                    <small>
+                                        Improve stamina and
+                                        cardiovascular fitness.
+                                    </small>
+
+                                </span>
+
+                                <span class="selection-check">
+
+                                    <i class="bi bi-check"></i>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <small
+                            class="field-error"
+                            id="goalError"
+                        ></small>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         ACTIONS
+                         ===================================== -->
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="previousStepButton"
+                        >
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Previous
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="completeSetupButton"
+                        >
+
+                            Complete Setup
+
+                            <i class="bi bi-check2"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     SUCCESS
+                     ========================================= -->
+
+                <section
+                    class="setup-success"
+                    id="setupSuccess"
+                    hidden
+                >
+
+                    <div class="success-animation">
+
+                        <div class="success-circle">
+
+                            <i class="bi bi-check-lg"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="success-eyebrow">
+                        PROFILE READY
+                    </span>
+
+
+                    <h1>
+                        You're all
+                        <span>set!</span>
+                    </h1>
+
+
+                    <p id="successMessage">
+
+                        Your fitness profile has been saved.
+                        Let's start building better habits.
+
+                    </p>
+
+
+                    <div class="success-summary">
+
+                        <div>
+
+                            <span>
+                                BMI
+                            </span>
+
+                            <strong id="summaryBMI">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Goal
+                            </span>
+
+                            <strong id="summaryGoal">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Activity
+                            </span>
+
+                            <strong id="summaryActivity">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="primary-button success-button"
+                        id="dashboardButton"
+                    >
+
+                        Go to My Dashboard
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </section>
+
+            </div>
+
+
+            <!-- =============================================
+                 PRIVACY NOTE
+                 ============================================= -->
+
+            <div class="privacy-note">
+
+                <i class="bi bi-shield-check"></i>
+
+                <span>
+                    Your profile data is stored locally in your
+                    browser for this prototype.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="onboarding-footer">
+
+            <p>
+                © 2026 FitCoach AI · SMIT Mini Hackathon Project
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         BOOTSTRAP JS
+         ===================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+    <!-- =====================================================
+         ONBOARDING JS
+         ===================================================== -->
+
+    <script src="js/onboarding.js"></script>
+
+</body>
+
+</html>
